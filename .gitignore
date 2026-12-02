@@ -1,0 +1,27 @@
+# Factory OEM backup (contains private license files like MapTemp.lic)
+backup/
+
+# Large downloaded archives, offline maps (~769 MB), audio & extracted binaries
+downloads/
+extracted/
+quran_audio/
+stage/
+stage_v3/
+stage_v32/
+stage_v33/
+
+# WinCE emulator binaries & virtual SD staging
+wince6_emu/NK.bin
+wince6_emu/DeviceEmulator.exe
+wince6_emu/1033/
+wince6_emu/VirtualSD/
+
+# Large binary extensions
+*.zip
+*.cab
+*.7z
+*.7w
+*.mp3
+*.wav
+*.log
+*.flag
