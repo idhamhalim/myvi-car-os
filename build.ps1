@@ -14,11 +14,35 @@ $prayerOut  = "$stageDir\ModMenu\Prayer"
 $scriptsOut = "$stageDir\ModMenu\Tools\Scripts"
 $quranOut   = "$stageDir\Music\Quran"
 $tcpmpOut   = "$stageDir\ModMenu\Tools\TCPMP_Audio"
+$speedcamOut = "$stageDir\AltNav\speedcam"
 
 if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
-foreach ($d in @($bulooOut, $assetsOut, $weatherOut, $prayerOut, $scriptsOut, $quranOut, $tcpmpOut, $artDir)) {
+foreach ($d in @($bulooOut, $assetsOut, $weatherOut, $prayerOut, $scriptsOut, $quranOut, $tcpmpOut, $speedcamOut, $artDir)) {
     New-Item -ItemType Directory -Force -Path $d | Out-Null
 }
+
+# Official JPJ AWAS (AES) & Common Speedtrap Database for 7Ways GPS (Navitel/iGO SpeedCam format)
+# Format: IDX,X(Lon),Y(Lat),TYPE(1=Fixed AWAS,4=Mobile Hotspot),SPEED(km/h),DIRTYPE(0=All),DIRECTION
+$awasTxt = @'
+IDX,X,Y,TYPE,SPEED,DIRTYPE,DIRECTION
+1,102.7312,2.1415,1,110,0,0
+2,102.7114,2.1618,1,110,0,0
+3,102.4320,2.3150,1,110,0,0
+4,102.4265,2.3210,1,110,0,0
+5,102.2053,2.4330,1,110,0,0
+6,101.7412,2.9781,1,90,0,0
+7,103.7580,1.5050,1,110,0,0
+8,101.8680,2.8780,1,110,0,0
+9,101.6110,2.8590,1,110,0,0
+10,101.6520,2.9530,1,80,0,0
+11,101.5190,3.1650,1,110,0,0
+12,102.5650,2.2750,4,110,0,0
+13,102.3100,2.3120,4,110,0,0
+14,102.0250,2.6480,4,110,0,0
+15,103.0650,2.0120,4,110,0,0
+16,103.2850,1.8650,4,110,0,0
+'@
+[System.IO.File]::WriteAllText("$speedcamOut\malaysia_awas_jpj.txt", $awasTxt.Replace("`r`n","`n").Replace("`n","`r`n"), [System.Text.Encoding]::ASCII)
 # Stage clean 7-file audio-only TCPMP (no incompatible PocketPC GPU plugins; includes language.tgz!)
 foreach ($tf in @('player.exe','common.dll','interface.plg','mp3.plg','splitter.plg','vorbishq.plg')) {
     Copy-Item "$base\stage\ModMenu\Tools\TCPMP\$tf" "$tcpmpOut\$tf" -Force
@@ -2143,18 +2167,18 @@ Build-SingleInfoCard 'weather_3' 'solat' 'WEATHER 3/3' "MALAYSIA IPU / AIR QUALI
 ) '..\Buloo\page_weather_2.ini' '..\Buloo\page_weather_1.ini' @{ label='OPEN MALAYSIA REGIONAL & MONSOON GUIDE'; cmd='"\SDMMC\ModMenu\Tools\Scripts\MortScript.exe" "\SDMMC\ModMenu\Tools\Scripts\launch_weather.mscr"' } 150 11.8 'v33_weather_ipu.png'
 
 # ==============================================================================
-# 9. MYVI OWNER'S MANUAL, TOLL CHECKER & MUAR/TANGKAK SOS (9 PAGES: CAR 1/9 .. 9/9)
+# 9. MYVI OWNER'S MANUAL, TOLL CHECKER, SOS & JPJ AWAS (10 PAGES: CAR 1/10 .. 10/10)
 # ==============================================================================
-Build-SingleInfoCard 'car_1' 'car' 'CAR 1/9' 'TIRES, BATTERY & WIPERS' @(34,211,238) @(
+Build-SingleInfoCard 'car_1' 'car' 'CAR 1/10' 'TIRES, BATTERY & WIPERS' @(34,211,238) @(
     @('Tyre Size',    '175/65 R14 82S  (Up: 185/55 R15)'),
     @('Rim / PCD',    '14" x 5J  |  4x100  |  CB 54.1mm'),
     @('Tyre Pressure','220 kPa (32 PSI)  Front / Rear / Spare'),
     @('Battery',      'NS40ZL / 38B20L (Small Pole)'),
     @('Wiper Blades', '20" Driver  /  16" Pass  /  12" Rear'),
     @('Headlights',   'H4 (Standard)  /  H11 (SE)')
-) '..\Buloo\page_car_9.ini' '..\Buloo\page_car_2.ini' $null 210 14.5 ''
+) '..\Buloo\page_car_10.ini' '..\Buloo\page_car_2.ini' $null 210 14.5 ''
 
-Build-SingleInfoCard 'car_2' 'car' 'CAR 2/9' 'BULB & FLUID CAPACITY CHART' @(16,204,154) @(
+Build-SingleInfoCard 'car_2' 'car' 'CAR 2/10' 'BULB & FLUID CAPACITY CHART' @(16,204,154) @(
     @('Engine Oil',    '1.3L: 3.1L  |  1.5L: 3.3L  (0W-20 / 5W-30)'),
     @('Coolant / ATF', 'Super LLC ~4.4L  |  ATF Perodua D3-SP (~2.5L)'),
     @('Brake / Fuel',  'Brake Fluid DOT 3 / DOT 4  |  Tank: 40L RON95'),
@@ -2162,7 +2186,7 @@ Build-SingleInfoCard 'car_2' 'car' 'CAR 2/9' 'BULB & FLUID CAPACITY CHART' @(16,
     @('Signal / Tail', '1156 Signal  |  1157 Brake  |  31mm Cabin Dome')
 ) '..\Buloo\page_car_1.ini' '..\Buloo\page_car_3.ini' @{ label='OPEN MAINTENANCE & ROADTAX TRACKER'; cmd='"\SDMMC\ModMenu\Tools\Scripts\MortScript.exe" "\SDMMC\ModMenu\Tools\Scripts\launch_servicelog.mscr"' } 185 12.5 'v33_car_bulbs_fluids.png'
 
-Build-SingleInfoCard 'car_3' 'car' 'CAR 3/9' '10K - 100K KM MAINTENANCE SCHEDULE' @(52,211,153) @(
+Build-SingleInfoCard 'car_3' 'car' 'CAR 3/10' '10K - 100K KM MAINTENANCE SCHEDULE' @(52,211,153) @(
     @('Every 10,000',  'Engine Oil + Oil Filter  (Next: 193,344 km)'),
     @('Every 20,000',  'Air Filter, Cabin Filter, Tyre Rotation & Balance'),
     @('Every 40,000',  'ATF D3-SP, Coolant LLC, Brake Fluid, Spark Plugs'),
@@ -2348,7 +2372,7 @@ function Build-WarningLightsPage {
     $ini.Add("StartUpAnimation = NoAnimation"); $ini.Add("ShutDownAnimation = NoAnimation")
     $ini.Add("Accelerated = yes"); $ini.Add("TopMost = yes"); $ini.Add("")
 
-    Add-TopNavBar $bg $prev $ini 'car' $false $pageTag 'CAR 4/9' $true
+    Add-TopNavBar $bg $prev $ini 'car' $false $pageTag 'CAR 4/10' $true
     Save-Bmp24 $bg "$assetsOut\bg_$pageTag.bmp"
     Add-PageArrows $bg $prev $ini $false $pageTag '..\Buloo\page_car_3.ini' '..\Buloo\page_car_5.ini'
 
@@ -2358,8 +2382,8 @@ function Build-WarningLightsPage {
 }
 Build-WarningLightsPage
 
-# CAR 5/9: JUMP-START & 4AT TOWING SAFETY
-Build-SingleInfoCard 'car_5' 'car' 'CAR 5/9' 'JUMP-START & 4AT TOWING SAFETY' @(248, 113, 113) @(
+# CAR 5/10: JUMP-START & 4AT TOWING SAFETY
+Build-SingleInfoCard 'car_5' 'car' 'CAR 5/10' 'JUMP-START & 4AT TOWING SAFETY' @(248, 113, 113) @(
     @('1. Red (+) Dead',  'Clamp RED (+) to Dead Myvi battery (+) post'),
     @('2. Red (+) Donor', 'Clamp RED (+) to Donor car battery (+) post'),
     @('3. Black Donor',   'Clamp BLACK (-) to Donor car battery (-) post'),
@@ -2368,8 +2392,8 @@ Build-SingleInfoCard 'car_5' 'car' 'CAR 5/9' 'JUMP-START & 4AT TOWING SAFETY' @(
     @('Remove Order',     'Disconnect in reverse: 4 -> 3 -> 2 -> 1 after start')
 ) '..\Buloo\page_car_4.ini' '..\Buloo\page_car_6.ini' $null 190 12.0 'v33_car_jumpstart.png'
 
-# CAR 6/9: GEAR SHIFT LOCK & O/D OFF HILL GUIDE
-Build-SingleInfoCard 'car_6' 'car' 'CAR 6/9' 'GEAR SHIFT LOCK & O/D OFF HILL GUIDE' @(251, 146, 60) @(
+# CAR 6/10: GEAR SHIFT LOCK & O/D OFF HILL GUIDE
+Build-SingleInfoCard 'car_6' 'car' 'CAR 6/10' 'GEAR SHIFT LOCK & O/D OFF HILL GUIDE' @(251, 146, 60) @(
     @('SHIFT LOCK',    'Dead battery? Press SHIFT LOCK button to move P -> N'),
     @('Normal Drive',  'Use D (O/D ON) for city & PLUS highway fuel saving'),
     @('O/D OFF (3rd)', 'Press O/D button for overtaking or Genting/Cameron climbs'),
@@ -2378,8 +2402,8 @@ Build-SingleInfoCard 'car_6' 'car' 'CAR 6/9' 'GEAR SHIFT LOCK & O/D OFF HILL GUI
     @('Parking Hill',  'Pull handbrake firmly first, then shift into P')
 ) '..\Buloo\page_car_5.ini' '..\Buloo\page_car_7.ini' $null 185 12.0 ''
 
-# CAR 7/9: SPARE TYRE, JACK POINTS & KEY FUSES
-Build-SingleInfoCard 'car_7' 'car' 'CAR 7/9' 'SPARE TYRE, JACK POINTS & KEY FUSES' @(251, 191, 36) @(
+# CAR 7/10: SPARE TYRE, JACK POINTS & KEY FUSES
+Build-SingleInfoCard 'car_7' 'car' 'CAR 7/10' 'SPARE TYRE, JACK POINTS & KEY FUSES' @(251, 191, 36) @(
     @('Jack Points',   'Place scissor jack ONLY on side-sill frame notches'),
     @('Lug Nut Order', 'Loosen slightly before lifting; tighten STAR pattern (103 Nm)'),
     @('Spare Tyre',    'Check spare pressure: 220 kPa (32 PSI) before trips'),
@@ -2387,8 +2411,8 @@ Build-SingleInfoCard 'car_7' 'car' 'CAR 7/9' 'SPARE TYRE, JACK POINTS & KEY FUSE
     @('Power Fuses',   '30A A/C Blower  |  15A EFI Fuel Pump  |  30A Radiator Fan')
 ) '..\Buloo\page_car_6.ini' '..\Buloo\page_car_8.ini' @{ label='OPEN MAINTENANCE & ROADTAX TRACKER'; cmd='"\SDMMC\ModMenu\Tools\Scripts\MortScript.exe" "\SDMMC\ModMenu\Tools\Scripts\launch_servicelog.mscr"' } 175 12.0 ''
 
-# CAR 8/9: PLUS HIGHWAY TOLL FARE CHECKER (CLASS 1 MYVI - FROM PAGOH / MUAR)
-Build-SingleInfoCard 'car_8' 'car' 'CAR 8/9' 'PLUS TOLL FARE CHECKER (CLASS 1 - PAGOH)' @(56, 189, 248) @(
+# CAR 8/10: PLUS HIGHWAY TOLL FARE CHECKER (CLASS 1 MYVI - FROM PAGOH / MUAR)
+Build-SingleInfoCard 'car_8' 'car' 'CAR 8/10' 'PLUS TOLL FARE CHECKER (CLASS 1 - PAGOH)' @(56, 189, 248) @(
     @('Ayer Keroh',  'RM 6.07  (Return: RM 12.14)  |  ~60 km'),
     @('Seremban',    'RM 13.68 (Return: RM 27.36)  |  ~125 km'),
     @('Sg Besi KL',  'RM 18.94 (Return: RM 37.88)  |  ~175 km'),
@@ -2396,14 +2420,23 @@ Build-SingleInfoCard 'car_8' 'car' 'CAR 8/9' 'PLUS TOLL FARE CHECKER (CLASS 1 - 
     @('Skudai / JB', 'RM 14.27 (Return: RM 28.54)  |  ~135 km')
 ) '..\Buloo\page_car_7.ini' '..\Buloo\page_car_9.ini' @{ label='OPEN INTERACTIVE TOLL & TRIP CHECKER'; cmd='"\SDMMC\ModMenu\Tools\Scripts\MortScript.exe" "\SDMMC\ModMenu\Tools\Scripts\launch_toll.mscr"' } 180 12.5 'v33_toll_checker.png'
 
-# CAR 9/9: EMERGENCY CONTACTS - MUAR & TANGKAK (POLICE, BOMBA, HOSPITAL, PLUS)
-Build-SingleInfoCard 'car_9' 'car' 'CAR 9/9' 'EMERGENCY CONTACTS (MUAR & TANGKAK)' @(248, 68, 68) @(
+# CAR 9/10: EMERGENCY CONTACTS - MUAR & TANGKAK (POLICE, BOMBA, HOSPITAL, PLUS)
+Build-SingleInfoCard 'car_9' 'car' 'CAR 9/10' 'EMERGENCY CONTACTS (MUAR & TANGKAK)' @(248, 68, 68) @(
     @('MERS 999',    '999  (Police / Ambulance / Bomba - Nationwide)'),
     @('Polis IPD',   'Muar: 06-952 6222   |   Tangkak: 06-978 1222'),
     @('Bomba BBP',   'Muar: 06-955 5994   |   Tangkak: 06-978 3444'),
     @('Hospital',    'HPSF Muar: 06-956 4000  |  Tangkak: 06-978 2792'),
     @('Road Assist', 'PLUS: 1800-88-0000  |  Perodua: 1800-88-5555')
-) '..\Buloo\page_car_8.ini' '..\Buloo\page_car_1.ini' @{ label='MALAYSIA PUBLIC HOLIDAYS (2026 - 2027)'; newIni='..\Buloo\page_holiday_1.ini' } 170 12.5 'v33_emergency_muar.png'
+) '..\Buloo\page_car_8.ini' '..\Buloo\page_car_10.ini' @{ label='MALAYSIA PUBLIC HOLIDAYS (2026 - 2027)'; newIni='..\Buloo\page_holiday_1.ini' } 170 12.5 'v33_emergency_muar.png'
+
+# CAR 10/10: JPJ AWAS (AES) CAMERAS & COMMON SPEEDTRAP HOTSPOTS (PLUS E2)
+Build-SingleInfoCard 'car_10' 'car' 'CAR 10/10' 'JPJ AWAS (AES) & SPEEDTRAP ZONES (E2)' @(251, 146, 60) @(
+    @('Pagoh (JHR)',   'KM 146.8 SB & KM 151.4 NB  [AWAS Fixed - 110 km/h]'),
+    @('Jasin (MLK)',   'KM 184.2 NB & KM 185.0 SB  [AWAS Fixed - 110 km/h]'),
+    @('Alor Gajah',    'KM 214.4 NB & SB  [AWAS Fixed - 110 km/h]'),
+    @('Kajang / KL',   'KM 301.6 NB [90 km/h!] | SKVE KM 6.6 [80] | LEKAS 21'),
+    @('JB / Mobile',   'JB KM 1.0 | Mobile traps: Tangkak, Ayer Keroh, Yong Peng')
+) '..\Buloo\page_car_9.ini' '..\Buloo\page_car_1.ini' @{ label='LAUNCH 7WAYS GPS (WITH AWAS CAMERA ALERTS)'; cmd='"\SDMMC\ModMenu\Tools\Scripts\MortScript.exe" "\SDMMC\ModMenu\Tools\Scripts\launch_altnav.mscr"' } 165 11.8 'v33_awas_speedtrap.png'
 
 # ==============================================================================
 # 10. GIANT NIGHT CLOCK PAGE

@@ -27,7 +27,7 @@
 | :---: | :---: | :---: |
 | ![Hourly](docs/screenshots/weather_hourly.png) | ![Daily](docs/screenshots/weather_daily.png) | ![IPU](docs/screenshots/weather_ipu.png) |
 
-### 3. Perodua Myvi Lagi Best Owner's Manual & Road Companion (`CAR 1/9 .. 9/9`)
+### 3. Perodua Myvi Lagi Best Owner's Manual & Road Companion (`CAR 1/10 .. 10/10`)
 - **Tires, Battery & Wipers:** `175/65 R14 82S`, `220 kPa (32 PSI)`, `NS40ZL`, `20"/16"/12"` wipers.
 - **Bulb & Fluid Capacity Chart:** `1.3L (3.1L)` / `1.5L (3.3L)` oil, `4.4L` Super LLC, `D3-SP` ATF, `H4/H11`, `T10`, `1156`, `1157`, `31mm` dome.
 - **10k–100k km Maintenance Schedule** + interactive **Maintenance, Roadtax & Insurance Tracker**.
@@ -35,6 +35,7 @@
 - **Jump-Start & 4AT Towing Safety** + **Gear `SHIFT LOCK` & `O/D OFF` Hill Guide** + **Spare Tyre, Jack Points & Key Fuses**.
 - **PLUS Highway Toll Fare Checker (Class 1 from Pagoh / Muar):** Interactive one-way/return toll + estimated Myvi RON95 fuel budget.
 - **Muar & Tangkak Emergency Contacts:** MERS `999`, Polis IPD, Bomba BBP, HPSF Muar, Hospital Tangkak, PLUS & Perodua Assist.
+- **JPJ AWAS (AES) & Speedtrap Zones (`CAR 10/10` + Live `7Ways` Speedcam Alerts):** Official PLUS E2 AWAS camera KM markers (Pagoh, Jasin, Alor Gajah, Kajang 90 km/h, JB) + common JPJ/PDRM mobile hotspots, plus `AltNav\speedcam\malaysia_awas_jpj.txt` for live GPS approach warnings in 7Ways.
 
 | Drive Menu | Dashboard Warning Lights | PLUS Toll Checker |
 | :---: | :---: | :---: |

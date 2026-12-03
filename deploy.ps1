@@ -87,6 +87,14 @@ if (-not $VerifyOnly) {
         }
     }
 
+    # Always sync JPJ AWAS / AES speedcam database into AltNav\speedcam\ for 7Ways GPS!
+    $scSrc = "$stage\AltNav\speedcam"
+    if (Test-Path $scSrc) {
+        $scDst = Join-Path $altNavDst 'speedcam'
+        New-Item -ItemType Directory -Force -Path $scDst | Out-Null
+        Copy-Item "$scSrc\*" $scDst -Force
+    }
+
     # 3. Deploy 7Ways Offline GPS + Malaysia OSM Maps to AltNav (skip if already installed)
     if (-not $SkipMaps) {
         New-Item -ItemType Directory -Force -Path $altNavDst | Out-Null
