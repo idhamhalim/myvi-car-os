@@ -15,8 +15,8 @@
 4. **Launch conventions & `TopMost = yes` (VERIFIED ON CAR):** Every `page_*.ini` MUST have **`TopMost = yes`** (otherwise Betamek's Radio UI grabs focus during `NewIni` tab switches and covers the new tab!) and positive top-bar clock `x = 690`. `buloo.exe` (`7,680 B` MortRunner) + `MortScript.exe` (`268 KB`) + `buloo.mscr` launches `menu.exe` and stays resident; external apps (`Nitrogen.exe`, `7ways.exe`) launch via MortScript wrappers that temporarily close `menu.exe` so `TopMost = yes` doesn't cover them, and `buloo.mscr` auto-restores `menu.exe` when they exit. `Exit Radio` runs `launch_exit.mscr`.
 
 ## Local PC Project Files (`C:\Users\iddy9\.gemini\antigravity\scratch\myvi-nav-mod\`)
-- `build_v33.ps1` — **Current v3.3 builder** (Persistent Nav-Tab Keeper `buloo.exe`+`buloo.mscr`→`menu.exe`, 27 UTF-16 LE INI pages + 591 24-bit BMPs + `solat_chime.wav` + `holidays.ini` + `Myvi_Maintenance.ini` + 7 MortScripts into `stage_v33\`)
-- `deploy_v33.ps1` — Fast MD5-diff sync + Nav-Tab Keeper + Quran MP3s (`quran_audio\`) + 7Ways GPS & Malaysia OSM maps (`downloads\malaysia_7w.zip`) installer + full integrity verifier for `F:\` (`-VerifyOnly` and `-SkipMaps` supported)
+- `build.ps1` — **Current v1.0.0 builder** (Persistent Nav-Tab Keeper `buloo.exe`+`buloo.mscr`→`menu.exe`, 31 UTF-16 LE INI pages + 643 24-bit BMPs + `solat_chime.wav` + `holidays.ini` + `Myvi_Maintenance.ini` + 11 MortScripts into `stage_v33\`)
+- `deploy.ps1` — Fast MD5-diff sync + Nav-Tab Keeper + 7Ways GPS & Malaysia OSM maps (`downloads\malaysia_7w.zip`) installer + full integrity verifier for `F:\` (`-VerifyOnly` and `-SkipMaps` supported)
 - `build_v32.ps1` / `deploy_v32.ps1` — Previous v3.2 build/deploy scripts (kept for reference)
 - `fetch_masjid_and_weather.ps1` — Downloads 6 Wikimedia Commons Masjid photos (`masjid_photos\masjid_1..6.jpg`) + Open-Meteo 7-day Muar forecast (`weather_data\muar_forecast.json`)
 - `fetch_jakim.ps1` — Official JAKIM e-Solat yearly API downloader (14 Malaysian zones, default `JHR04` Muar)
@@ -48,4 +48,4 @@
   - **Nav-Tab Lock Fix:** `buloo.exe` (unpacked MortScript) + `buloo.mscr` keeps the Betamek NAV process alive across all `menu.exe` tab switches; `Exit Radio` calls `launch_exit.mscr`; top-bar `TIME` uses positive `x = 690`.
   - **Islamic & Musafir (`MUSAFIR 1/6..6/6`):** Doa Naik Kenderaan (Arabic+Rumi+BM) & Keluar Rumah, Solat Jamak & Qasar, Al-Ma'thurat Ringkas, Daily Doa, Masjid Jumaat Muar (Bandar/Bakri & Pagoh/R&R), Hijri & Johor Holidays, Next-Solat countdown + `solat_chime.wav`, and `01_Surah_Al_Kahfi.mp3` + `02_Surah_Al_Mulk.mp3` in `quran_audio\`.
   - **Myvi Manual & Highway (`CAR 1/8..8/8`):** Tires/Battery/Wipers, Bulb & Fluid Capacity Chart, 10k–100k Maintenance Schedule, Dashboard Warning Lights (6 ISO logos), Jump-Start & 4AT Towing Safety, Gear SHIFT LOCK & O/D OFF Hill Guide, Spare Tyre/Jack Points/Fuses/SOS, PLUS Highway E2 Guide, upgraded Maintenance & Roadtax Tracker, and **7Ways Offline GPS + Malaysia OSM maps** ready for `F:\AltNav\`.
-- Plug in the 32 GB SD card (`F:\`) and run `deploy_v33.ps1` to sync everything onto `F:\`.
+- Plug in the 32 GB SD card (`F:\`) and run `deploy.ps1` to sync everything onto `F:\`.

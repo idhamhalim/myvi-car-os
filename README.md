@@ -67,10 +67,10 @@ Verified on real **Perodua Myvi Lagi Best (`P8-BMK`, WinCE 6.0 ARMv4I, 800×480,
 .\fetch_masjid_and_weather.ps1
 
 # 2. Build all 31 UTF-16 LE INI pages, 643 24-bit BMPs & MortScripts into stage_v33\
-.\build_v33.ps1
+.\build.ps1
 
 # 3. Sync & integrity-verify onto your FAT32 SD card (e.g. F:\)
-.\deploy_v33.ps1 -SdRoot "F:\" -SkipMaps
+.\deploy.ps1 -SdRoot "F:\" -SkipMaps
 ```
 
 > **Disclaimer:** Use at your own risk. Always back up your original factory navigation SD card before modifying anything, and never operate menus while driving.

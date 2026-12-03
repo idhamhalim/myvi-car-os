@@ -1142,7 +1142,7 @@ If(found ne "")
     EndIf
     ErrorLevel("warn")
 Else
-    Message("Offline GPS not deployed to \SDMMC\AltNav\ yet.^NL^^NL^Run deploy_v33.ps1 on PC to install 7Ways GPS + Malaysia OSM maps.", "Offline GPS")
+    Message("Offline GPS not deployed to \SDMMC\AltNav\ yet.^NL^^NL^Run deploy.ps1 on PC to install 7Ways GPS + Malaysia OSM maps.", "Offline GPS")
 EndIf
 '@
 
