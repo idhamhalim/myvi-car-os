@@ -1,1 +1,0 @@
-deviceemulator nk.bin
